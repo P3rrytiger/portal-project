@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://blw4wlnp4kygk"]
+
+[ext_resource type="Shader" uid="uid://cogua42b7bdfm" path="res://node_3d.gdshader" id="1_0r486"]
+[ext_resource type="Script" uid="uid://ds6ggafnwmat7" path="res://portal.gd" id="1_ef3v5"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_ef3v5"]
+viewport_path = NodePath("MeshInstance3D/SubViewportContainer/SubViewport")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_grrij"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("1_0r486")
+shader_parameter/campos = Vector3(0, 0, 0)
+shader_parameter/test1 = SubResource("ViewportTexture_ef3v5")
+
+[sub_resource type="BoxMesh" id="BoxMesh_6r214"]
+resource_local_to_scene = true
+material = SubResource("ShaderMaterial_grrij")
+flip_faces = true
+size = Vector3(1, 2, 0.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ef3v5"]
+size = Vector3(1, 1.9376526, 0.18292236)
+
+[node name="portal" type="Node3D" unique_id=1915080468 node_paths=PackedStringArray("cam", "colisions1")]
+process_priority = 10
+script = ExtResource("1_ef3v5")
+cam = NodePath("MeshInstance3D/SubViewportContainer/SubViewport/Camera3D")
+colisions1 = NodePath("Area3D")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1809265692]
+process_priority = 10
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 2, 0, 0, 0)
+layers = 256
+mesh = SubResource("BoxMesh_6r214")
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="MeshInstance3D" unique_id=975223172]
+visibility_layer = 0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="MeshInstance3D/SubViewportContainer" unique_id=850948709]
+handle_input_locally = false
+size = Vector2i(1152, 648)
+render_target_update_mode = 4
+
+[node name="Camera3D" type="Camera3D" parent="MeshInstance3D/SubViewportContainer/SubViewport" unique_id=248801866]
+process_mode = 3
+process_priority = 5
+rotation_edit_mode = 2
+cull_mask = 1048319
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1435666966]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=450255142]
+shape = SubResource("BoxShape3D_ef3v5")

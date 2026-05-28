@@ -1,0 +1,26 @@
+[gd_resource type="VisualShader" format=3 uid="uid://dwoarijq1yv1r"]
+
+[sub_resource type="VisualShaderNodeTexture2DParameter" id="VisualShaderNodeTexture2DParameter_c0rlp"]
+parameter_name = "Texture2DParameter"
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_1qchj"]
+input_name = "vertex"
+
+[sub_resource type="VisualShaderNodeExpression" id="VisualShaderNodeExpression_ibth5"]
+size = Vector2(279.99997, 400)
+expression = "output0 = textureLod(test1, vec2(VERTEX.x + 0.0, VERTEX.y), 0.0).rgb;"
+
+[resource]
+resource_local_to_scene = true
+nodes/fragment/0/position = Vector2(620, -20)
+nodes/fragment/3/node = SubResource("VisualShaderNodeTexture2DParameter_c0rlp")
+nodes/fragment/3/position = Vector2(-460, -80)
+nodes/fragment/4/node = SubResource("VisualShaderNodeInput_1qchj")
+nodes/fragment/4/position = Vector2(-440, 360)
+nodes/fragment/5/node = SubResource("VisualShaderNodeExpression_ibth5")
+nodes/fragment/5/position = Vector2(20, 20)
+nodes/fragment/5/size = Vector2(279.99997, 400)
+nodes/fragment/5/input_ports = "0,8,test1;1,4,VERTEX;"
+nodes/fragment/5/output_ports = "0,4,output0;"
+nodes/fragment/5/expression = "output0 = textureLod(test1, vec2(VERTEX.x + 0.0, VERTEX.y), 0.0).rgb;"
+nodes/fragment/connections = PackedInt32Array(3, 0, 5, 0, 4, 0, 5, 1, 5, 0, 0, 0)

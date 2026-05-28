@@ -1,0 +1,380 @@
+[gd_scene format=3 uid="uid://ckxk3e5mibtv6"]
+
+[ext_resource type="PackedScene" uid="uid://crfj3ff16ebjo" path="res://player.tscn" id="1_a202f"]
+[ext_resource type="PackedScene" uid="uid://clm3i0t5740nd" path="res://fun_house.tscn" id="3_a0tk4"]
+[ext_resource type="Script" uid="uid://bvqouc0hpxatj" path="res://spin.gd" id="3_r3fl7"]
+[ext_resource type="PackedScene" uid="uid://blw4wlnp4kygk" path="res://portal.tscn" id="7_wc5p8"]
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_noarx"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_r3fl7"]
+albedo_color = Color(0.100000024, 1, 0, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_noarx"]
+material = SubResource("StandardMaterial3D_r3fl7")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_noarx"]
+albedo_color = Color(1, 0.050000012, 0.050000012, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_a0tk4"]
+material = SubResource("StandardMaterial3D_noarx")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a0tk4"]
+albedo_color = Color(0.050000012, 1, 0.95250005, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_r3fl7"]
+material = SubResource("StandardMaterial3D_a0tk4")
+
+[sub_resource type="BoxMesh" id="BoxMesh_a0tk4"]
+flip_faces = true
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_a202f"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i5arm"]
+albedo_color = Color(1, 0.050000012, 0.96833336, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_wc5p8"]
+material = SubResource("StandardMaterial3D_i5arm")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jsk3o"]
+albedo_color = Color(1, 0.90500003, 0.050000012, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_4arys"]
+material = SubResource("StandardMaterial3D_jsk3o")
+
+[sub_resource type="Sky" id="Sky_noarx"]
+
+[sub_resource type="Environment" id="Environment_noarx"]
+background_mode = 2
+sky = SubResource("Sky_noarx")
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jka67"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_noarx"]
+material = SubResource("StandardMaterial3D_jka67")
+
+[sub_resource type="BoxMesh" id="BoxMesh_r3fl7"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_noarx"]
+size = Vector3(1.5155029, 1, 4.513611)
+
+[sub_resource type="BoxMesh" id="BoxMesh_jka67"]
+size = Vector3(1.505, 1, 4.4)
+
+[node name="Node3D" type="Node3D" unique_id=499018934]
+
+[node name="player" parent="." unique_id=1085461617 groups=["Player"] instance=ExtResource("1_a202f")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1625407101]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1724753382]
+shape = SubResource("WorldBoundaryShape3D_noarx")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=1145355568]
+transform = Transform3D(2, 0, 0, 0, 1, 0, 0, 0, 2, 1, 0, -1)
+mesh = SubResource("PlaneMesh_noarx")
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="StaticBody3D" unique_id=2057864081]
+transform = Transform3D(2, 0, 0, 0, 1, 0, 0, 0, 2, 1, 0, -7.023284)
+mesh = SubResource("PlaneMesh_noarx")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="StaticBody3D" unique_id=853179479]
+transform = Transform3D(2, 0, 0, 0, 1, 0, 0, 0, 2, -3, 0, -1)
+mesh = SubResource("PlaneMesh_a0tk4")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="StaticBody3D" unique_id=1513626749]
+transform = Transform3D(2, 0, 0, 0, 1, 0, 0, 0, 2, -3, 0, -7.0367165)
+mesh = SubResource("PlaneMesh_a0tk4")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="StaticBody3D" unique_id=1237151893]
+transform = Transform3D(2, 0, 0, 0, 1, 0, 0, 0, 2, -3, 0, -7.0367165)
+mesh = SubResource("PlaneMesh_a0tk4")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="StaticBody3D" unique_id=1192146883]
+transform = Transform3D(2, 0, 0, 0, 1, 0, 0, 0, 2, -3, 0, 3)
+mesh = SubResource("PlaneMesh_r3fl7")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="StaticBody3D" unique_id=1699611377]
+transform = Transform3D(8, 0, 0, 0, 3, 0, 0, 0, 8, -1, 1, 1)
+visible = false
+mesh = SubResource("BoxMesh_a0tk4")
+
+[node name="StaticBody3D2" type="StaticBody3D" parent="." unique_id=1928104457]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 20)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D2" unique_id=33274417]
+shape = SubResource("WorldBoundaryShape3D_a202f")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="StaticBody3D2" unique_id=789398088]
+transform = Transform3D(2, 0, 0, 0, 1, 0, 0, 0, 2, -3, 0, -1)
+mesh = SubResource("PlaneMesh_wc5p8")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="StaticBody3D2" unique_id=309452660]
+transform = Transform3D(2, 0, 0, 0, 1, 0, 0, 0, 2, -3, 0, 3)
+mesh = SubResource("PlaneMesh_4arys")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="StaticBody3D2" unique_id=756040799]
+transform = Transform3D(8, 0, 0, 0, 3, 0, 0, 0, 8, -1, 1, 1)
+visible = false
+mesh = SubResource("BoxMesh_a0tk4")
+
+[node name="portal" parent="." unique_id=1915080468 node_paths=PackedStringArray("player", "portal_counterpart") instance=ExtResource("7_wc5p8")]
+transform = Transform3D(-1.7484555e-07, 0, -1, 0, 1.5, 0, 4, 0, -4.371139e-08, -1, 0.5, 3)
+player = NodePath("../player")
+portal_counterpart = NodePath("../portal4")
+
+[node name="portal3" parent="." unique_id=1872407250 node_paths=PackedStringArray("player", "portal_counterpart") instance=ExtResource("7_wc5p8")]
+transform = Transform3D(-1.7484555e-07, 0, -1, 0, 1.5, 0, 4, 0, -4.371139e-08, -1, 0.5, 23)
+player = NodePath("../player")
+portal_counterpart = NodePath("../portal2")
+
+[node name="portal4" parent="." unique_id=1980910856 node_paths=PackedStringArray("player", "portal_counterpart") instance=ExtResource("7_wc5p8")]
+transform = Transform3D(-1.7484555e-07, 0, 1, 0, 1.5, 0, -4, 0, -4.371139e-08, -1, 0.5, 19)
+player = NodePath("../player")
+portal_counterpart = NodePath("../portal")
+
+[node name="portal2" parent="." unique_id=191426407 node_paths=PackedStringArray("player", "portal_counterpart") instance=ExtResource("7_wc5p8")]
+transform = Transform3D(4, 0, 0, 0, 1.5, 0, 0, 0, 1, 1, 0.5, 1)
+player = NodePath("../player")
+portal_counterpart = NodePath("../portal3")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2018452677]
+environment = SubResource("Environment_noarx")
+
+[node name="Node3D" type="Node3D" parent="." unique_id=402049716]
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Node3D" unique_id=399944947]
+transform = Transform3D(0.3, 0, 0, 0, 3, 0, 0, 0, 0.3, -1, 0.5, 1)
+mesh = SubResource("BoxMesh_noarx")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="Node3D" unique_id=1988886185]
+transform = Transform3D(0.3, 0, 0, 0, 3, 0, 0, 0, 0.3, -1, 0.5, 5)
+mesh = SubResource("BoxMesh_noarx")
+
+[node name="MeshInstance3D8" type="MeshInstance3D" parent="Node3D" unique_id=520144583]
+transform = Transform3D(0.45, 0, 0, 0, 3, 0, 0, 0, 0.45, -1, 0.5, -3)
+mesh = SubResource("BoxMesh_noarx")
+
+[node name="MeshInstance3D9" type="MeshInstance3D" parent="Node3D" unique_id=281382053]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 4.3, -1, 2, -1)
+mesh = SubResource("BoxMesh_noarx")
+
+[node name="MeshInstance3D10" type="MeshInstance3D" parent="Node3D" unique_id=919884419]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 4.3, -1, 2, 3)
+mesh = SubResource("BoxMesh_noarx")
+
+[node name="MeshInstance3D11" type="MeshInstance3D" parent="Node3D" unique_id=321434774]
+transform = Transform3D(-1.3113416e-08, 0, -4.2999997, 0, 0.29999998, 0, 0.29999998, 0, -1.8795896e-07, -3, 2, 1)
+mesh = SubResource("BoxMesh_noarx")
+
+[node name="MeshInstance3D12" type="MeshInstance3D" parent="Node3D" unique_id=1969872205]
+transform = Transform3D(-1.3113416e-08, 0, -4.2999997, 0, 0.29999998, 0, 0.29999998, 0, -1.8795896e-07, 1, 2, 1)
+mesh = SubResource("BoxMesh_noarx")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="Node3D" unique_id=2046025156]
+transform = Transform3D(0.45, 0, 0, 0, 3, 0, 0, 0, 0.45, -5, 0.5, 1)
+mesh = SubResource("BoxMesh_noarx")
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="Node3D" unique_id=127582253]
+transform = Transform3D(0.45, 0, 0, 0, 3, 0, 0, 0, 0.45, 3, 0.5, 1)
+mesh = SubResource("BoxMesh_noarx")
+
+[node name="Node3D2" type="Node3D" parent="Node3D" unique_id=22886528]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, -1)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D/Node3D2" unique_id=1203636604]
+transform = Transform3D(0.2, 0, 0, 0, 2, 0, 0, 0, 1, 0, 0, -1.5)
+mesh = SubResource("BoxMesh_r3fl7")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Node3D/Node3D2" unique_id=1785521850]
+transform = Transform3D(0.2, 0, 0, 0, 1, 0, 0, 0, 4, 0, 1.5, 0)
+mesh = SubResource("BoxMesh_r3fl7")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Node3D/Node3D2" unique_id=1286390364]
+transform = Transform3D(0.2, 0, 0, 0, 2, 0, 0, 0, 1.5, 0, 0, 1.2)
+mesh = SubResource("BoxMesh_r3fl7")
+
+[node name="Node3D3" type="Node3D" parent="Node3D" unique_id=105453023]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1, 0, 3)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D/Node3D3" unique_id=188364896]
+transform = Transform3D(0.2, 0, 0, 0, 2, 0, 0, 0, 1, 0, 0, -1.5)
+mesh = SubResource("BoxMesh_r3fl7")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Node3D/Node3D3" unique_id=839591037]
+transform = Transform3D(0.2, 0, 0, 0, 1, 0, 0, 0, 4, 0, 1.5, 0)
+mesh = SubResource("BoxMesh_r3fl7")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Node3D/Node3D3" unique_id=1161375230]
+transform = Transform3D(0.2, 0, 0, 0, 2, 0, 0, 0, 1.5, 0, 0, 1.2)
+mesh = SubResource("BoxMesh_r3fl7")
+
+[node name="Node3D4" type="Node3D" parent="Node3D" unique_id=58437019]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1, 0, 1.0000001)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D/Node3D4" unique_id=926297454]
+transform = Transform3D(0.2, 0, 0, 0, 2, 0, 0, 0, 1, 0, 0, -1.5)
+mesh = SubResource("BoxMesh_r3fl7")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Node3D/Node3D4" unique_id=1256397007]
+transform = Transform3D(0.2, 0, 0, 0, 1, 0, 0, 0, 4, 0, 1.5, 0)
+mesh = SubResource("BoxMesh_r3fl7")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Node3D/Node3D4" unique_id=468802160]
+transform = Transform3D(0.2, 0, 0, 0, 2, 0, 0, 0, 1.5, 0, 0, 1.2)
+mesh = SubResource("BoxMesh_r3fl7")
+
+[node name="Node3D5" type="Node3D" parent="Node3D" unique_id=506180228]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3, 0, 0.99999994)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D/Node3D5" unique_id=1241437183]
+transform = Transform3D(0.2, 0, 0, 0, 2, 0, 0, 0, 1, 0, 0, -1.5)
+mesh = SubResource("BoxMesh_r3fl7")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Node3D/Node3D5" unique_id=480580124]
+transform = Transform3D(0.2, 0, 0, 0, 1, 0, 0, 0, 4, 0, 1.5, 0)
+mesh = SubResource("BoxMesh_r3fl7")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Node3D/Node3D5" unique_id=1071045560]
+transform = Transform3D(0.2, 0, 0, 0, 2, 0, 0, 0, 1.5, 0, 0, 1.2)
+mesh = SubResource("BoxMesh_r3fl7")
+
+[node name="Node3D2" type="Node3D" parent="." unique_id=1991764038]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 20)
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Node3D2" unique_id=1625274171]
+transform = Transform3D(0.3, 0, 0, 0, 3, 0, 0, 0, 0.3, -1, 0.5, 1)
+mesh = SubResource("BoxMesh_noarx")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="Node3D2" unique_id=267506969]
+transform = Transform3D(0.3, 0, 0, 0, 3, 0, 0, 0, 0.3, -1, 0.5, 5)
+mesh = SubResource("BoxMesh_noarx")
+
+[node name="MeshInstance3D8" type="MeshInstance3D" parent="Node3D2" unique_id=1351863782]
+transform = Transform3D(0.45, 0, 0, 0, 3, 0, 0, 0, 0.45, -1, 0.5, -3)
+mesh = SubResource("BoxMesh_noarx")
+
+[node name="MeshInstance3D9" type="MeshInstance3D" parent="Node3D2" unique_id=1832936937]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 4.3, -1, 2, -1)
+mesh = SubResource("BoxMesh_noarx")
+
+[node name="MeshInstance3D10" type="MeshInstance3D" parent="Node3D2" unique_id=1812450768]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 4.3, -1, 2, 3)
+mesh = SubResource("BoxMesh_noarx")
+
+[node name="MeshInstance3D11" type="MeshInstance3D" parent="Node3D2" unique_id=1633427694]
+transform = Transform3D(-1.3113416e-08, 0, -4.2999997, 0, 0.29999998, 0, 0.29999998, 0, -1.8795896e-07, -3, 2, 1)
+mesh = SubResource("BoxMesh_noarx")
+
+[node name="MeshInstance3D12" type="MeshInstance3D" parent="Node3D2" unique_id=1194013023]
+transform = Transform3D(-1.3113416e-08, 0, -4.2999997, 0, 0.29999998, 0, 0.29999998, 0, -1.8795896e-07, 1, 2, 1)
+mesh = SubResource("BoxMesh_noarx")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="Node3D2" unique_id=1412566349]
+transform = Transform3D(0.45, 0, 0, 0, 3, 0, 0, 0, 0.45, -5, 0.5, 1)
+mesh = SubResource("BoxMesh_noarx")
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="Node3D2" unique_id=797307654]
+transform = Transform3D(0.45, 0, 0, 0, 3, 0, 0, 0, 0.45, 3, 0.5, 1)
+mesh = SubResource("BoxMesh_noarx")
+
+[node name="Node3D2" type="Node3D" parent="Node3D2" unique_id=1858708350]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, -1)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D2/Node3D2" unique_id=1750969138]
+transform = Transform3D(0.2, 0, 0, 0, 2, 0, 0, 0, 1, 0, 0, -1.5)
+mesh = SubResource("BoxMesh_r3fl7")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Node3D2/Node3D2" unique_id=1054317943]
+transform = Transform3D(0.2, 0, 0, 0, 1, 0, 0, 0, 4, 0, 1.5, 0)
+mesh = SubResource("BoxMesh_r3fl7")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Node3D2/Node3D2" unique_id=1428202720]
+transform = Transform3D(0.2, 0, 0, 0, 2, 0, 0, 0, 1.5, 0, 0, 1.2)
+mesh = SubResource("BoxMesh_r3fl7")
+
+[node name="Node3D3" type="Node3D" parent="Node3D2" unique_id=447555465]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1, 0, 3)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D2/Node3D3" unique_id=1044853993]
+transform = Transform3D(0.2, 0, 0, 0, 2, 0, 0, 0, 1, 0, 0, -1.5)
+mesh = SubResource("BoxMesh_r3fl7")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Node3D2/Node3D3" unique_id=362957711]
+transform = Transform3D(0.2, 0, 0, 0, 1, 0, 0, 0, 4, 0, 1.5, 0)
+mesh = SubResource("BoxMesh_r3fl7")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Node3D2/Node3D3" unique_id=1443084231]
+transform = Transform3D(0.2, 0, 0, 0, 2, 0, 0, 0, 1.5, 0, 0, 1.2)
+mesh = SubResource("BoxMesh_r3fl7")
+
+[node name="Node3D4" type="Node3D" parent="Node3D2" unique_id=743922906]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1, 0, 1.0000001)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D2/Node3D4" unique_id=115928797]
+transform = Transform3D(0.2, 0, 0, 0, 2, 0, 0, 0, 1, 0, 0, -1.5)
+mesh = SubResource("BoxMesh_r3fl7")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Node3D2/Node3D4" unique_id=1055995861]
+transform = Transform3D(0.2, 0, 0, 0, 1, 0, 0, 0, 4, 0, 1.5, 0)
+mesh = SubResource("BoxMesh_r3fl7")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Node3D2/Node3D4" unique_id=1124541387]
+transform = Transform3D(0.2, 0, 0, 0, 2, 0, 0, 0, 1.5, 0, 0, 1.2)
+mesh = SubResource("BoxMesh_r3fl7")
+
+[node name="Node3D5" type="Node3D" parent="Node3D2" unique_id=1662863480]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3, 0, 0.99999994)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D2/Node3D5" unique_id=499479218]
+transform = Transform3D(0.2, 0, 0, 0, 2, 0, 0, 0, 1, 0, 0, -1.5)
+mesh = SubResource("BoxMesh_r3fl7")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Node3D2/Node3D5" unique_id=1326795205]
+transform = Transform3D(0.2, 0, 0, 0, 1, 0, 0, 0, 4, 0, 1.5, 0)
+mesh = SubResource("BoxMesh_r3fl7")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Node3D2/Node3D5" unique_id=1240208585]
+transform = Transform3D(0.2, 0, 0, 0, 2, 0, 0, 0, 1.5, 0, 0, 1.2)
+mesh = SubResource("BoxMesh_r3fl7")
+
+[node name="RigidBody3D" type="RigidBody3D" parent="." unique_id=161719231]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1458805, -0.7158966, -7.1504736)
+freeze = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D" unique_id=1678540188]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00970459, 0, 0.11416626)
+shape = SubResource("BoxShape3D_noarx")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody3D" unique_id=1660715484]
+mesh = SubResource("BoxMesh_jka67")
+
+[node name="portal5" parent="." unique_id=1208165041 node_paths=PackedStringArray("player", "portal_counterpart") instance=ExtResource("7_wc5p8")]
+transform = Transform3D(-1.7484555e-07, 1.4142137, -0.7071067, 0, 1.4142134, 0.7071068, 4, 6.181724e-08, -3.0908616e-08, -0.3482337, -0.23, -7.134)
+player = NodePath("../player")
+portal_counterpart = NodePath("../portal6")
+
+[node name="portal6" parent="." unique_id=918797382 node_paths=PackedStringArray("player", "portal_counterpart") instance=ExtResource("7_wc5p8")]
+transform = Transform3D(-1.7484555e-07, -1.4142135, -0.7071068, 0, 1.4142137, -0.70710677, 4, -6.181724e-08, -3.0908623e-08, -14.948964, -0.23931062, -0.61889267)
+player = NodePath("../player")
+portal_counterpart = NodePath("../portal5")
+
+[node name="Node3D3" type="Node3D" parent="." unique_id=1289789426]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.543, 1, 5)
+script = ExtResource("3_r3fl7")
+
+[node name="portal8" parent="Node3D3" unique_id=1308395619 node_paths=PackedStringArray("player", "portal_counterpart") instance=ExtResource("7_wc5p8")]
+transform = Transform3D(-1.7484555e-07, 0, -1, 0, 2, 0, 4, 0, -4.371139e-08, 0, 0, 0)
+player = NodePath("../../player")
+portal_counterpart = NodePath("../../portal7")
+
+[node name="portal7" parent="." unique_id=752742931 node_paths=PackedStringArray("player", "portal_counterpart") instance=ExtResource("7_wc5p8")]
+transform = Transform3D(-1.7484555e-07, 0, 2, 0, 2, 0, -4, 0, -8.742278e-08, -28.54, 1, 1)
+player = NodePath("../player")
+portal_counterpart = NodePath("../Node3D3/portal8")
+
+[node name="fun house" parent="." unique_id=1691114295 instance=ExtResource("3_a0tk4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.909084, 9, 6.1448326)

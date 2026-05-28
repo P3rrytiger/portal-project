@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://clm3i0t5740nd"]
+
+[ext_resource type="Texture2D" uid="uid://bhr3cbko4fo4q" path="res://icon.svg" id="1_mkr5j"]
+[ext_resource type="PackedScene" uid="uid://blw4wlnp4kygk" path="res://portal.tscn" id="2_klaif"]
+[ext_resource type="Script" uid="uid://pnatgcc7d1p7" path="res://da_funny.gd" id="3_ai8c6"]
+[ext_resource type="PackedScene" uid="uid://bubb6lsj2g41" path="res://gravity_field.tscn" id="4_3t1bi"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_klaif"]
+size = Vector3(1, 20, 20)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wc5p8"]
+albedo_texture = ExtResource("1_mkr5j")
+
+[sub_resource type="BoxMesh" id="BoxMesh_ai8c6"]
+material = SubResource("StandardMaterial3D_wc5p8")
+flip_faces = true
+size = Vector3(20, 20, 20)
+
+[sub_resource type="TextMesh" id="TextMesh_klaif"]
+text = "HIIIIII :3"
+font_size = 127
+
+[node name="fun house" type="Node3D" unique_id=1691114295]
+
+[node name="StaticBody3D3" type="StaticBody3D" parent="." unique_id=249461438]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D3" unique_id=661053120]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 0, 0)
+shape = SubResource("BoxShape3D_klaif")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="StaticBody3D3" unique_id=350134520]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.5, 0, 0)
+shape = SubResource("BoxShape3D_klaif")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="StaticBody3D3" unique_id=2062243596]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 10.5)
+shape = SubResource("BoxShape3D_klaif")
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="StaticBody3D3" unique_id=903669361]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, -10.5)
+shape = SubResource("BoxShape3D_klaif")
+
+[node name="CollisionShape3D5" type="CollisionShape3D" parent="StaticBody3D3" unique_id=138213258]
+transform = Transform3D(-4.371139e-08, 0, -1, -1, -4.371139e-08, 4.371139e-08, -4.371139e-08, 1, 1.9106855e-15, 0, 10.5, 0)
+shape = SubResource("BoxShape3D_klaif")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D3" unique_id=1882100537]
+mesh = SubResource("BoxMesh_ai8c6")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=2062141506]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9187555, -6.7898664, 0)
+mesh = SubResource("TextMesh_klaif")
+
+[node name="Node3D" type="Node3D" parent="." unique_id=1886508179]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0, 0)
+script = ExtResource("3_ai8c6")
+thing = true
+
+[node name="portal2" parent="Node3D" unique_id=1072109719 node_paths=PackedStringArray("portal_counterpart") instance=ExtResource("2_klaif")]
+transform = Transform3D(-2.1855695e-07, -1, 0, 5, -4.371139e-08, 0, 0, 0, 1, 9, 0, 0)
+portal_counterpart = NodePath("../../Node3D2/portal")
+change_gravity = true
+
+[node name="Node3D2" type="Node3D" parent="." unique_id=1748070318]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+script = ExtResource("3_ai8c6")
+
+[node name="portal" parent="Node3D2" unique_id=1915080468 node_paths=PackedStringArray("portal_counterpart") instance=ExtResource("2_klaif")]
+transform = Transform3D(5, 0, 0, 0, 1, 0, 0, 0, 1, 0, -9, 0)
+portal_counterpart = NodePath("../../Node3D/portal2")
+change_gravity = true
+
+[node name="gravity field" parent="." unique_id=1795728781 instance=ExtResource("4_3t1bi")]
+transform = Transform3D(1, 0, 0, 0, -0.99999994, 8.742277e-08, 0, -8.742277e-08, -0.99999994, 0, -9.5, -3.639)
+
+[node name="gravity field3" parent="." unique_id=1972678392 instance=ExtResource("4_3t1bi")]
+transform = Transform3D(1, 0, 0, 0, -4.3711385e-08, 0.9999999, 0, -0.9999999, -4.3711385e-08, 0, -9.5, 9.53828)
+
+[node name="gravity field4" parent="." unique_id=1152079998 instance=ExtResource("4_3t1bi")]
+transform = Transform3D(1, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, -2.6868916, -9.5, 9.53828)
+
+[node name="gravity field2" parent="." unique_id=1895098107 instance=ExtResource("4_3t1bi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.5, -3.639)

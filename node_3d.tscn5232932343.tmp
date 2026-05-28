@@ -1,0 +1,178 @@
+[gd_scene format=3 uid="uid://ckxk3e5mibtv6"]
+
+[ext_resource type="PackedScene" uid="uid://crfj3ff16ebjo" path="res://player.tscn" id="1_a202f"]
+[ext_resource type="Shader" uid="uid://dwoarijq1yv1r" path="res://node_3d.tres" id="2_i5arm"]
+[ext_resource type="Texture2D" uid="uid://bhr3cbko4fo4q" path="res://icon.svg" id="2_noarx"]
+[ext_resource type="Shader" uid="uid://cogua42b7bdfm" path="res://node_3d.gdshader" id="3_a0tk4"]
+[ext_resource type="Script" uid="uid://hyodkj0ixqov" path="res://go_to_the_player.gd" id="4_r3fl7"]
+[ext_resource type="Script" uid="uid://djgjxsrn4yvh6" path="res://get_player_pos.gd" id="4_wc5p8"]
+
+[sub_resource type="TextMesh" id="TextMesh_a202f"]
+text = "hiiiiiiiii"
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_a202f"]
+size = Vector3(9.179138, 1, 18.142029)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jka67"]
+shading_mode = 0
+albedo_color = Color(0.41000003, 1, 0.99016666, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_noarx"]
+material = SubResource("StandardMaterial3D_jka67")
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_a0tk4"]
+panorama = ExtResource("2_noarx")
+
+[sub_resource type="Sky" id="Sky_noarx"]
+sky_material = SubResource("PanoramaSkyMaterial_a0tk4")
+
+[sub_resource type="Environment" id="Environment_a202f"]
+background_mode = 2
+sky = SubResource("Sky_noarx")
+
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_noarx"]
+
+[sub_resource type="Compositor" id="Compositor_a0tk4"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_jsk3o"]
+viewport_path = NodePath("SubViewportContainer/SubViewport2")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_r3fl7"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("2_i5arm")
+shader_parameter/Texture2DParameter = SubResource("ViewportTexture_jsk3o")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_jka67"]
+material = SubResource("ShaderMaterial_r3fl7")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_r3fl7"]
+viewport_path = NodePath("SubViewportContainer/SubViewport2")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_a0tk4"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("3_a0tk4")
+shader_parameter/campos = Vector3(0, 0, 0)
+shader_parameter/test1 = SubResource("ViewportTexture_r3fl7")
+
+[sub_resource type="BoxMesh" id="BoxMesh_r3fl7"]
+resource_local_to_scene = true
+lightmap_size_hint = Vector2i(14, 21)
+material = SubResource("ShaderMaterial_a0tk4")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_r3fl7"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_r3fl7"]
+material = SubResource("StandardMaterial3D_r3fl7")
+
+[sub_resource type="BoxMesh" id="BoxMesh_jka67"]
+
+[node name="Node3D" type="Node3D" unique_id=499018934]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=200910479]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.6767998)
+mesh = SubResource("TextMesh_a202f")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1236957170]
+transform = Transform3D(3.0030882, 0, 0, 0, 1, 0, 0, 0, 2.6213682, 0, -2.95654, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1220175000]
+transform = Transform3D(2.2068937, 0, 0, 0, 1, 0, 0, 0, 1, 0.23062134, 0, 0.6335143)
+shape = SubResource("BoxShape3D_a202f")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=1120269208]
+transform = Transform3D(10.074102, 0, 0, 0, 1, 0, 0, 0, 10.320203, 0.3383255, 0.5823417, -1.5764976)
+mesh = SubResource("PlaneMesh_noarx")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=364432424]
+environment = SubResource("Environment_a202f")
+camera_attributes = SubResource("CameraAttributesPractical_noarx")
+compositor = SubResource("Compositor_a0tk4")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1638207345]
+transform = Transform3D(0.91151875, 0.18313983, -0.36823007, 0.22456644, 0.52845556, 0.81872135, 0.3445337, -0.828972, 0.44057006, 0, 23.416138, 0)
+visible = false
+light_indirect_energy = 0.0
+light_cull_mask = 4294966783
+shadow_blur = 10.0
+shadow_caster_mask = 4294966783
+directional_shadow_split_3 = 1.0
+directional_shadow_blend_splits = true
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1611649795]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8640205, -0.8116925, -1.4574585)
+mesh = SubResource("PlaneMesh_jka67")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="." unique_id=724536334]
+transform = Transform3D(38.021828, 0, 0, 0, 6.527846, 0, 0, 0, 0.93174267, 0.5684943, 0.8758354, -9.087276)
+layers = 512
+gi_mode = 0
+mesh = SubResource("BoxMesh_r3fl7")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="." unique_id=1173753047]
+transform = Transform3D(38.021828, 0, 0, 0, 6.527846, 0, 0, 0, 0.93174267, 0.5684943, 0.8758354, 14.679077)
+layers = 512
+mesh = SubResource("BoxMesh_r3fl7")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="." unique_id=920304916]
+transform = Transform3D(45.003178, 0, 0, 0, 6.527846, 0, 0, 0, 0.93174267, 0.5684943, 0.8758354, 14.317369)
+visible = false
+mesh = SubResource("BoxMesh_r3fl7")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="." unique_id=54671476]
+transform = Transform3D(-1.6619867e-06, 0, -0.9317426, 0, 6.5278454, 0, 38.021828, 0, -4.0727766e-08, 10.108847, 0.8758354, 4.777019)
+layers = 512
+mesh = SubResource("BoxMesh_r3fl7")
+script = ExtResource("4_wc5p8")
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="." unique_id=1279947319]
+transform = Transform3D(-1.6619867e-06, 0, -0.9317426, 0, 6.5278454, 0, 38.021828, 0, -4.0727766e-08, -8.971857, 0.8758354, 4.777018)
+layers = 512
+gi_mode = 0
+gi_lightmap_texel_scale = 0.01
+mesh = SubResource("BoxMesh_r3fl7")
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=1664888807]
+canvas_item_default_texture_repeat = 1
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=1986778190]
+modulate = Color(0.12407576, 0.5503838, 0.41888824, 1)
+self_modulate = Color(1, 0.19999999, 0.19999999, 1)
+show_behind_parent = true
+top_level = true
+clip_children = 2
+light_mask = 0
+visibility_layer = 0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 100000.0
+offset_bottom = 100000.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SubViewport2" type="SubViewport" parent="SubViewportContainer" unique_id=1598570687]
+handle_input_locally = false
+canvas_cull_mask = 4294966784
+size = Vector2i(1152, 648)
+render_target_update_mode = 4
+
+[node name="Camera3D2" type="Camera3D" parent="SubViewportContainer/SubViewport2" unique_id=835242063 node_paths=PackedStringArray("player", "portal")]
+transform = Transform3D(1, 0, 3.5527137e-15, 0, 1, 0, -3.5527137e-15, 0, 1, 0, 0, 6.657924)
+script = ExtResource("4_r3fl7")
+player = NodePath("../../../player")
+portal = NodePath("../../../portal local")
+
+[node name="player" parent="." unique_id=1085461617 instance=ExtResource("1_a202f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75072885, 0, 0.018471718)
+
+[node name="portal local" type="MeshInstance3D" parent="." unique_id=2009920443]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4.0002623)
+mesh = SubResource("SphereMesh_r3fl7")
+
+[node name="MeshInstance3D8" type="MeshInstance3D" parent="." unique_id=124056141]
+transform = Transform3D(1, 0, 0, 0, 6.9762335, 0, 0, 0, 51.19415, -2.9182925, 0, 0)
+visible = false
+mesh = SubResource("BoxMesh_jka67")

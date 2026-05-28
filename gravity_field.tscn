@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://bubb6lsj2g41"]
+
+[ext_resource type="Script" uid="uid://djvs8aaq1vh6s" path="res://gravity_field.gd" id="1_apkqr"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_eg6wl"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eg6wl"]
+render_priority = 1
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0, 0, 0, 1)
+grow = true
+grow_amount = 0.1
+stencil_mode = 3
+stencil_flags = 1
+stencil_compare = 5
+metadata/_stencil_owned = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_apkqr"]
+next_pass = SubResource("StandardMaterial3D_eg6wl")
+transparency = 4
+albedo_color = Color(1, 1, 1, 0)
+stencil_mode = 1
+stencil_flags = 2
+stencil_outline_thickness = 0.1
+
+[sub_resource type="BoxMesh" id="BoxMesh_eg6wl"]
+material = SubResource("StandardMaterial3D_apkqr")
+
+[node name="gravity field" type="Node3D" unique_id=1795728781]
+script = ExtResource("1_apkqr")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=748225324]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1338053356]
+shape = SubResource("BoxShape3D_eg6wl")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=2107318036]
+mesh = SubResource("BoxMesh_eg6wl")
